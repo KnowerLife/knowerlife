@@ -196,64 +196,143 @@ function initMessages(){
 
 const quizBank = {
   requirements:[
-    {q:'Which is a non-functional requirement?',o:['Create an order','API response time','Edit profile'],a:1},
-    {q:'What makes a requirement testable?',o:['A long description','Acceptance criteria','A mockup link'],a:1},
-    {q:'What best describes a good requirement?',o:['Unambiguous, verifiable and agreed','A fully detailed technical solution','Only a business wish without constraints'],a:0},
-    {q:'When is a Use Case more useful than a short User Story?',o:['When step sequence, actors and alternative flows matter','When only story-point estimation is needed','When describing button color'],a:0}
+    {q:'Which is a non-functional requirement?',o:['Create an order','API response time','Edit profile'],a:1,e:'NFRs describe qualities such as performance, availability, security, and scalability.'},
+    {q:'What makes a requirement testable?',o:['A long description','Acceptance criteria','A mockup link'],a:1,e:'Testability comes from measurable conditions and acceptance criteria (Given/When/Then, thresholds, expected outcomes).'},
+    {q:'What best describes a good requirement?',o:['Unambiguous, verifiable and agreed','A fully detailed technical solution','Only a business wish without constraints'],a:0,e:'A good requirement is clear, verifiable, and agreed; the solution comes later.'},
+    {q:'When is a Use Case more useful than a short User Story?',o:['When step sequence, actors and alternative flows matter','When only story-point estimation is needed','When describing button color'],a:0,e:'Use Cases detail main/alternative flows and actor interactions.'},
+    {q:'What should a performance NFR include?',o:['Only the word “fast”','A measurable threshold, conditions and metric (e.g. p95, RPS)','Only server name'],a:1,e:'NFRs must be measurable: metric, threshold, load/context, and how it will be verified.'}
   ],
   api:[
-    {q:'Which HTTP method is typically used to read a resource?',o:['GET','POST','DELETE'],a:0},
-    {q:'Which status code means the resource was not found?',o:['201','404','503'],a:1},
-    {q:'What should be explicitly defined in an API contract?',o:['Only the happy path','Request/response, errors, status codes, auth and constraints','Only the endpoint name'],a:1},
-    {q:'What helps safely retry a create request after network failures?',o:['Idempotency / idempotency key','Infinite timeout','Ignoring duplicates on the client only'],a:0}
+    {q:'Which HTTP method is typically used to read a resource?',o:['GET','POST','DELETE'],a:0,e:'GET retrieves a representation and should generally not change state.'},
+    {q:'Which status code means the resource was not found?',o:['201','404','503'],a:1,e:'404 Not Found indicates the resource does not exist at the given path/id.'},
+    {q:'What should be explicitly defined in an API contract?',o:['Only the happy path','Request/response, errors, status codes, auth and constraints','Only the endpoint name'],a:1,e:'Contracts should cover schemas, required fields, errors/statuses, auth, limits, and compatibility.'},
+    {q:'What helps safely retry a create request after network failures?',o:['Idempotency / idempotency key','Infinite timeout','Ignoring duplicates on the client only'],a:0,e:'An idempotency key lets the server detect retries and avoid duplicate effects.'},
+    {q:'What does HTTP 409 Conflict usually indicate?',o:['Successful creation','A state/version conflict','Authentication failure'],a:1,e:'409 is commonly used for version conflicts, duplicates, or violated state constraints.'}
   ],
   db:[
-    {q:'What does atomicity of values in a table relate to?',o:['1NF','2NF','3NF'],a:0},
-    {q:'Which operator combines rows from multiple tables?',o:['JOIN','ORDER BY','TRUNCATE'],a:0},
-    {q:'What does a foreign key (FK) usually represent?',o:['Referential integrity between tables','A unique index on all columns','A JSON data type'],a:0},
-    {q:'Why should an analyst clarify the source of truth for data?',o:['To understand which system owns the current value','To replace documentation with code','To remove all integrations'],a:0}
+    {q:'What does atomicity of values in a table relate to?',o:['1NF','2NF','3NF'],a:0,e:'1NF requires attribute values to be atomic (no improperly repeated groups).'},
+    {q:'Which operator combines rows from multiple tables?',o:['JOIN','ORDER BY','TRUNCATE'],a:0,e:'JOIN combines rows based on related keys/conditions.'},
+    {q:'What does a foreign key (FK) usually represent?',o:['Referential integrity between tables','A unique index on all columns','A JSON data type'],a:0,e:'An FK links records across tables and enforces referential integrity.'},
+    {q:'Why should an analyst clarify the source of truth for data?',o:['To understand which system owns the current value','To replace documentation with code','To remove all integrations'],a:0,e:'Source of truth defines data ownership and how discrepancies are resolved.'},
+    {q:'What is important for concurrent updates to one record?',o:['Locking/version strategy and conflict behavior','Only UI color','Assume conflicts never happen'],a:0,e:'Define optimistic/pessimistic concurrency, conflict handling, and expected user behavior.'}
   ],
   bpmn:[
-    {q:'Which BPMN element is used for branching?',o:['Task','Gateway','Pool'],a:1},
-    {q:'What typically separates participant responsibilities?',o:['Lane','Timer','Message'],a:0},
-    {q:'What is a good starting point for BPMN process modeling?',o:['Goal, participants, trigger and the main flow','Choosing shape colors','Implementation details in code'],a:0},
-    {q:'What should be added after the happy path?',o:['Key alternatives, errors and timers/exceptions','Only extra tasks for visuals','Remove all gateways'],a:0}
+    {q:'Which BPMN element is used for branching?',o:['Task','Gateway','Pool'],a:1,e:'Gateways model splits/merges based on conditions or parallelism.'},
+    {q:'What typically separates participant responsibilities?',o:['Lane','Timer','Message'],a:0,e:'Lanes within a pool show responsibility areas for roles/units.'},
+    {q:'What is a good starting point for BPMN process modeling?',o:['Goal, participants, trigger and the main flow','Choosing shape colors','Implementation details in code'],a:0,e:'Start with the happy path and context, then add exceptions, timers, and details.'},
+    {q:'What should be added after the happy path?',o:['Key alternatives, errors and timers/exceptions','Only extra tasks for visuals','Remove all gateways'],a:0,e:'Real processes include deviations; model important exceptions explicitly.'},
+    {q:'How does a BPMN event differ from a task?',o:['An event is a fact/trigger/outcome in time; a task is work performed','No difference','An event always means an error'],a:0,e:'Events represent starts, intermediate triggers/messages/timers, and ends.'}
   ],
   security:[
-    {q:'What should be defined for authorization?',o:['Only a password','Roles and permissions','Only HTTPS'],a:1},
-    {q:'What helps analyze threats?',o:['STRIDE','CRUD','INVEST'],a:0},
-    {q:'Which is a good security practice for data handling?',o:['Least privilege and protection of sensitive data','Storing tokens in plain logs','Putting secrets in URLs unnecessarily'],a:0},
-    {q:'What should integration requirements cover from a security perspective?',o:['Authentication, authorization, audit and secret handling','Only JSON format','Only response time'],a:0}
+    {q:'What should be defined for authorization?',o:['Only a password','Roles and permissions','Only HTTPS'],a:1,e:'Authorization defines what actions/resources a subject can access (roles, scopes, rules).'},
+    {q:'What helps analyze threats?',o:['STRIDE','CRUD','INVEST'],a:0,e:'STRIDE classifies threats: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.'},
+    {q:'Which is a good security practice for data handling?',o:['Least privilege and protection of sensitive data','Storing tokens in plain logs','Putting secrets in URLs unnecessarily'],a:0,e:'Apply least privilege, encryption, masking, and safe secret handling.'},
+    {q:'What should integration requirements cover from a security perspective?',o:['Authentication, authorization, audit and secret handling','Only JSON format','Only response time'],a:0,e:'Integrations should define authN/authZ, channel protection, secrets, auditing, and error handling.'},
+    {q:'Why is security event logging important?',o:['For audit, incident investigation and anomaly detection','To store passwords in logs','Logs are unnecessary with HTTPS'],a:0,e:'Security logs support detection and investigation; sensitive data must not be logged.'}
   ],
   ddd:[
-    {q:'What defines the boundary where a model applies?',o:['Bounded Context','HTTP endpoint','Sprint Goal'],a:0},
-    {q:'What is Ubiquitous Language?',o:['A shared domain language','SQL language','UI language'],a:0},
-    {q:'Why define bounded contexts?',o:['To reduce ambiguity of models and terms across domain areas','To increase the number of microservices','To avoid business alignment'],a:0},
-    {q:'What is an aggregate in practice?',o:['A consistency boundary for related entities','Any database table','An HTTP controller'],a:0}
+    {q:'What defines the boundary where a model applies?',o:['Bounded Context','HTTP endpoint','Sprint Goal'],a:0,e:'A Bounded Context defines where a specific model and terms have unambiguous meaning.'},
+    {q:'What is Ubiquitous Language?',o:['A shared domain language','SQL language','UI language'],a:0,e:'A shared language between business and development reduces ambiguity.'},
+    {q:'Why define bounded contexts?',o:['To reduce ambiguity of models and terms across domain areas','To increase the number of microservices','To avoid business alignment'],a:0,e:'Different areas may use the same words differently; contexts set semantic boundaries.'},
+    {q:'What is an aggregate in practice?',o:['A consistency boundary for related entities','Any database table','An HTTP controller'],a:0,e:'An aggregate defines a consistency/transaction boundary and rules for changing related objects.'},
+    {q:'What is a domain event?',o:['A meaningful fact that occurred in the domain','Any HTTP request','A table name'],a:0,e:'A domain event captures something that happened and can drive reactions/integrations.'}
   ],
   hr:[
-    {q:'What is a strong way to answer “Tell me about yourself” for a Systems Analyst role?',o:['Briefly cover your role/experience, key competencies, relevant outcomes and interest in the position','Tell your full life story','Start with salary expectations only'],a:0},
-    {q:'What does an interviewer expect in a stakeholder conflict question?',o:['A specific example with your actions, communication and outcome (STAR)','That others were to blame','That conflicts never happen'],a:0},
-    {q:'How should you talk about a weakness?',o:['Name a real growth area and concrete steps you take to improve','Say you have no weaknesses','Name a critical weakness for the role with no plan'],a:0},
-    {q:'What if you lack data to answer a question?',o:['Clarify context, state assumptions and propose a structured approach','Invent numbers and details','Refuse to answer'],a:0},
-    {q:'How can you show motivation in an HR interview?',o:['Connect your interest to the role, product/domain and skill growth','Say only remote work matters','Focus only on negatives of your current job'],a:0},
-    {q:'Which questions to the employer are usually well received?',o:['About role tasks, processes, 3–6 month expectations and the team','Only about fast promotion without context','Questions easily answered on the website in a minute'],a:0},
-    {q:'How should you discuss a past mistake?',o:['Describe the situation, your part, the fix and lessons/improvements','Blame colleagues','Hide that mistakes are possible'],a:0},
-    {q:'What matters when describing achievements?',o:['Facts, your role, artifacts/decisions and outcomes without breaking NDA','Only vague claims like “worked hard”','Exaggerating impact without evidence'],a:0}
+    {q:'What is a strong way to answer “Tell me about yourself” for a Systems Analyst role?',o:['Briefly cover your role/experience, key competencies, relevant outcomes and interest in the position','Tell your full life story','Start with salary expectations only'],a:0,e:'Give a structured 1–2 minute pitch relevant to the role and vacancy.'},
+    {q:'What does an interviewer expect in a stakeholder conflict question?',o:['A specific example with your actions, communication and outcome (STAR)','That others were to blame','That conflicts never happen'],a:0,e:'Show maturity: facts, facilitation, documented decision, and impact on results.'},
+    {q:'How should you talk about a weakness?',o:['Name a real growth area and concrete steps you take to improve','Say you have no weaknesses','Name a critical weakness for the role with no plan'],a:0,e:'Be honest about a growth area and show concrete improvement actions.'},
+    {q:'What if you lack data to answer a question?',o:['Clarify context, state assumptions and propose a structured approach','Invent numbers and details','Refuse to answer'],a:0,e:'Analysts often work with ambiguity; clarifying questions and transparent assumptions are valued.'},
+    {q:'How can you show motivation in an HR interview?',o:['Connect your interest to the role, product/domain and skill growth','Say only remote work matters','Focus only on negatives of your current job'],a:0,e:'Link motivation to contribution and professional growth.'},
+    {q:'Which questions to the employer are usually well received?',o:['About role tasks, processes, 3–6 month expectations and the team','Only about fast promotion without context','Questions easily answered on the website in a minute'],a:0,e:'Thoughtful questions show interest and understanding of the role.'},
+    {q:'How should you discuss a past mistake?',o:['Describe the situation, your part, the fix and lessons/improvements','Blame colleagues','Hide that mistakes are possible'],a:0,e:'Focus on ownership, remediation, and prevention.'},
+    {q:'What matters when describing achievements?',o:['Facts, your role, artifacts/decisions and outcomes without breaking NDA','Only vague claims like “worked hard”','Exaggerating impact without evidence'],a:0,e:'Specifics (artifacts, decisions, impact) are more convincing than generalities.'},
+    {q:'How to answer a salary expectation question?',o:['Provide a justified range based on role/market and openness to discuss','Name a random number without reasoning','Refuse to discuss under any circumstances'],a:0,e:'Give a reasonable range and show willingness to find mutually acceptable terms.'}
   ],
   technical:[
-    {q:'How do functional and non-functional requirements differ?',o:['FR describe behavior/functions; NFR describe qualities (performance, availability, security, etc.)','FR are always UI, NFR are always DB','There is no difference'],a:0},
-    {q:'What should be clarified when designing a REST API to create a resource?',o:['Method, request/response contract, validation, error codes, auth and idempotency when needed','Only the URL','Only button color in UI'],a:0},
-    {q:'When is asynchronous interaction (queue/events) worth considering?',o:['For long operations, decoupling, load spikes or when immediate response is not required','Always, even for simple lookups','Never, synchronous calls are always better'],a:0},
-    {q:'What should an analyst describe for integration with an external system?',o:['Contract, data format/mapping, errors/retries, timeouts, security and monitoring','Only the happy path','Only the partner system name'],a:0},
-    {q:'Which artifact best shows an entity lifecycle (e.g. order)?',o:['State diagram','ER diagram without statuses','Only chat messages'],a:0},
-    {q:'What is requirements traceability?',o:['Linking goals → requirements → implementation/tests → acceptance','Copying requirements into multiple documents','Deleting old requirements without analysis'],a:0},
-    {q:'How to approach a “service responds slowly” case in an interview?',o:['Clarify symptoms/metrics and NFRs, locate bottlenecks, form hypotheses and checks','Rewrite everything to microservices immediately','Ignore metrics and change random settings'],a:0},
-    {q:'What matters when adding a new field/status to an existing process?',o:['Compatibility, data migration, impact on APIs/integrations/reports, transition rules and tests','Change only UI','Ignore existing data'],a:0},
-    {q:'Which diagram is suitable for showing service interactions over time?',o:['Sequence diagram','Pie chart','Only a mind map'],a:0},
-    {q:'What must be considered for concurrent updates to one entity?',o:['Concurrency strategy (locks/versions), conflict handling and expected user behavior','Assume conflicts are impossible','Silently overwrite data without rules'],a:0}
+    {q:'How do functional and non-functional requirements differ?',o:['FR describe behavior/functions; NFR describe qualities (performance, availability, security, etc.)','FR are always UI, NFR are always DB','There is no difference'],a:0,e:'FRs define what the system does; NFRs define quality attributes and constraints.'},
+    {q:'What should be clarified when designing a REST API to create a resource?',o:['Method, request/response contract, validation, error codes, auth and idempotency when needed','Only the URL','Only button color in UI'],a:0,e:'A complete contract includes schema, validation, statuses/errors, security, and retry behavior.'},
+    {q:'When is asynchronous interaction (queue/events) worth considering?',o:['For long operations, decoupling, load spikes or when immediate response is not required','Always, even for simple lookups','Never, synchronous calls are always better'],a:0,e:'Async helps decoupling and resilience but adds delivery/consistency complexity.'},
+    {q:'What should an analyst describe for integration with an external system?',o:['Contract, data format/mapping, errors/retries, timeouts, security and monitoring','Only the happy path','Only the partner system name'],a:0,e:'Integrations fail on edge cases: errors, retries, timeouts, data mismatches, and security.'},
+    {q:'Which artifact best shows an entity lifecycle (e.g. order)?',o:['State diagram','ER diagram without statuses','Only chat messages'],a:0,e:'State diagrams capture statuses, transitions, conditions, and allowed events.'},
+    {q:'What is requirements traceability?',o:['Linking goals → requirements → implementation/tests → acceptance','Copying requirements into multiple documents','Deleting old requirements without analysis'],a:0,e:'Traceability supports coverage control, impact analysis, and verification.'},
+    {q:'How to approach a “service responds slowly” case in an interview?',o:['Clarify symptoms/metrics and NFRs, locate bottlenecks, form hypotheses and checks','Rewrite everything to microservices immediately','Ignore metrics and change random settings'],a:0,e:'Structure it: context → metrics/SLA → hypotheses (DB/network/code/cache) → checks and prioritization.'},
+    {q:'What matters when adding a new field/status to an existing process?',o:['Compatibility, data migration, impact on APIs/integrations/reports, transition rules and tests','Change only UI','Ignore existing data'],a:0,e:'Consider backward compatibility, migrations, consumers, and behavior of historical data.'},
+    {q:'Which diagram is suitable for showing service interactions over time?',o:['Sequence diagram','Pie chart','Only a mind map'],a:0,e:'Sequence diagrams show message order, participants, and timing.'},
+    {q:'What must be considered for concurrent updates to one entity?',o:['Concurrency strategy (locks/versions), conflict handling and expected user behavior','Assume conflicts are impossible','Silently overwrite data without rules'],a:0,e:'Define optimistic/pessimistic concurrency, conflict resolution, and UX for conflicts.'},
+    {q:'Case: design an API to create an order. What should you cover first?',o:['Resource/method, inputs, validation, response/statuses, errors and idempotency','Only DB table name','Only a successful JSON example'],a:0,e:'Cover the full contract: model, rules, errors/statuses, security, and retry behavior.'}
   ]
 };
+
+function initQuiz(){
+  const area=document.getElementById('testArea'); const select=document.getElementById('testSection'); let questions=[]; let index=0; let answers=[]; let revealed=[];
+  if(!area||!select) return;
+  const render=()=>{
+    if(!questions.length)return;
+    const q=questions[index]; area.replaceChildren();
+    const card=document.createElement('div'); card.className='test-card';
+    const meta=document.createElement('div'); meta.className='test-meta';
+    const progress=document.createElement('span'); progress.textContent=`Question ${index+1}/${questions.length}`;
+    const topic=document.createElement('span'); topic.textContent=select?.selectedOptions?.[0]?.textContent||'';
+    meta.append(progress,topic);
+    const title=document.createElement('h3'); title.textContent=q.q;
+    const options=document.createElement('div'); options.className='test-options';
+    const isRevealed = !!revealed[index];
+    q.o.forEach((text,i)=>{
+      const label=document.createElement('label'); label.className='checklist-item';
+      if(isRevealed){
+        if(i===q.a) label.style.outline='2px solid var(--ok, #16a34a)';
+        if(answers[index]===i && i!==q.a) label.style.outline='2px solid var(--danger, #dc2626)';
+      }
+      const radio=document.createElement('input'); radio.type='radio'; radio.name='quizOption'; radio.value=String(i);
+      radio.checked=answers[index]===i; radio.disabled=isRevealed;
+      radio.addEventListener('change',()=>{ if(revealed[index]) return; answers[index]=i; revealed[index]=true; render(); });
+      label.append(radio,document.createTextNode(text)); options.append(label);
+    });
+    card.append(meta,title,options);
+    if(isRevealed){
+      const fb=document.createElement('div'); fb.className='note'; fb.style.marginTop='.75rem';
+      const ok=answers[index]===q.a;
+      const st=document.createElement('strong'); st.textContent=ok?'Correct':'Incorrect';
+      const p=document.createElement('p'); p.style.margin='.35rem 0 0';
+      const correctText=q.o[q.a]||'';
+      p.textContent=(ok?'':`Correct answer: ${correctText}. `)+(q.e||'');
+      fb.append(st,p); card.append(fb);
+    } else {
+      const hint=document.createElement('p'); hint.className='muted'; hint.style.margin='.5rem 0 0'; hint.textContent='Select an option to see the explanation.'; card.append(hint);
+    }
+    const actions=document.createElement('div');actions.className='button-row'; actions.style.marginTop='1rem';
+    const prev=document.createElement('button');prev.type='button';prev.className='btn btn--secondary btn--small';prev.textContent='← Back';prev.disabled=index===0;prev.addEventListener('click',()=>{index--;render();});
+    const next=document.createElement('button');next.type='button';next.className='btn btn--primary btn--small';next.textContent=index===questions.length-1?'See results':'Next →';next.disabled=!isRevealed;next.addEventListener('click',()=>{if(index<questions.length-1){index++;render();}else finish();});
+    actions.append(prev,next);card.append(actions);area.append(card);
+  };
+  const finish=()=>{
+    const correct=questions.reduce((sum,q,i)=>sum+(answers[i]===q.a?1:0),0);
+    const percent=Math.round((correct/questions.length)*100);
+    area.replaceChildren();
+    const result=document.createElement('div');result.className='decision-result';
+    const label=document.createElement('span');label.textContent='Result';
+    const score=document.createElement('strong');score.textContent=`${correct}/${questions.length} · ${percent}%`;
+    const text=document.createElement('p');
+    text.textContent=percent>=80?'Great result. Reinforce with practice and move to the next topic.':(percent>=50?'Good progress, but there are gaps. Review incorrect answers and related sections.':'Consider revisiting the theory and trying again after reading the explanations.');
+    result.append(label,score,text);
+    const review=document.createElement('div'); review.style.marginTop='1rem';
+    const h=document.createElement('h4'); h.textContent='Review'; h.style.margin='0 0 .5rem'; review.append(h);
+    questions.forEach((q,i)=>{
+      const ok=answers[i]===q.a;
+      const item=document.createElement('div'); item.className='note'; item.style.margin='.5rem 0';
+      const t=document.createElement('strong'); t.textContent=`${ok?'✓':'✗'} ${i+1}. ${q.q}`;
+      const p=document.createElement('p'); p.style.margin='.35rem 0 0';
+      const your = (answers[i]!==null && answers[i]!==undefined) ? q.o[answers[i]] : 'no answer';
+      p.textContent=`Your answer: ${your}. Correct: ${q.o[q.a]}. ${q.e||''}`;
+      item.append(t,p); review.append(item);
+    });
+    const restart=document.createElement('button');restart.type='button';restart.className='btn btn--secondary btn--small';restart.style.marginTop='.75rem';restart.textContent='Try again';restart.addEventListener('click',start);
+    area.append(result,review,restart);
+  };
+  const start=()=>{questions=[...(quizBank[select.value]||[])];index=0;answers=new Array(questions.length).fill(null);revealed=new Array(questions.length).fill(false);render();};
+  document.getElementById('startTestBtn')?.addEventListener('click',start);
+}
+
 
 
 function initDiagramTool() {
@@ -571,29 +650,6 @@ function initDiagramTool() {
       showToast('Could not export PNG');
     }
   });
-}
-
-
-
-function initQuiz(){
-  const area=document.getElementById('testArea'); const select=document.getElementById('testSection'); let questions=[]; let index=0; let answers=[];
-  if(!area||!select) return;
-  const render=()=>{
-    if(!questions.length)return;
-    const q=questions[index]; area.replaceChildren();
-    const card=document.createElement('div'); card.className='test-card';
-    const meta=document.createElement('div'); meta.className='test-meta'; const progress=document.createElement('span'); progress.textContent=`Question ${index+1}/${questions.length}`; const topic=document.createElement('span'); topic.textContent=select?.selectedOptions?.[0]?.textContent||''; meta.append(progress,topic);
-    const title=document.createElement('h3'); title.textContent=q.q;
-    const options=document.createElement('div'); options.className='test-options';
-    q.o.forEach((text,i)=>{const label=document.createElement('label');label.className='checklist-item';const radio=document.createElement('input');radio.type='radio';radio.name='quizOption';radio.value=String(i);radio.checked=answers[index]===i;radio.addEventListener('change',()=>{answers[index]=i;});label.append(radio,document.createTextNode(text));options.append(label);});
-    const actions=document.createElement('div');actions.className='button-row';
-    const prev=document.createElement('button');prev.type='button';prev.className='btn btn--secondary btn--small';prev.textContent='← Back';prev.disabled=index===0;prev.addEventListener('click',()=>{index--;render();});
-    const next=document.createElement('button');next.type='button';next.className='btn btn--primary btn--small';next.textContent=index===questions.length-1?'Finish':'Next →';next.addEventListener('click',()=>{if(index<questions.length-1){index++;render();}else finish();});
-    actions.append(prev,next);card.append(meta,title,options,actions);area.append(card);
-  };
-  const finish=()=>{const correct=questions.reduce((sum,q,i)=>sum+(answers[i]===q.a?1:0),0);const percent=Math.round(correct/questions.length*100);area.replaceChildren();const result=document.createElement('div');result.className='decision-result';const label=document.createElement('span');label.textContent='Result';const score=document.createElement('strong');score.textContent=`${correct}/${questions.length} · ${percent}%`;const text=document.createElement('p');text.textContent=percent>=80?'Good result. You can move to the next topic.':'It may help to review the theory and try again.';const restart=document.createElement('button');restart.type='button';restart.className='btn btn--secondary btn--small';restart.textContent='Try again';restart.addEventListener('click',start);result.append(label,score,text,restart);area.append(result);};
-  const start=()=>{questions=[...(quizBank[select.value]||[])];index=0;answers=new Array(questions.length).fill(null);render();};
-  document.getElementById('startTestBtn')?.addEventListener('click',start);
 }
 
 
